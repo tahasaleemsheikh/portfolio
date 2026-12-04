@@ -1,34 +1,53 @@
-import { GraduationCap, Languages, MapPin } from 'lucide-react'
-import { about, profile } from '../data/profile'
-import { Reveal, Section, SectionHeading } from './ui'
-
-const facts = [
-  { icon: MapPin, text: profile.location },
-  { icon: GraduationCap, text: 'BS Computer Science, 2023–2027' },
-  { icon: Languages, text: 'English · Urdu' },
-]
+import { about } from '../data/profile'
+import { figures, skills } from '../data/skills'
+import { Container, Reveal, SectionHeader } from './ui'
 
 export function About() {
   return (
-    <Section id="about">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-        <SectionHeading index="01" eyebrow="About" title="Engineer first," accent="stack second." />
-        <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-          {about.map((p) => (
-            <p key={p.slice(0, 20)}>{p}</p>
-          ))}
-          <ul className="flex flex-wrap gap-3 pt-3">
-            {facts.map(({ icon: Icon, text }) => (
-              <li
-                key={text}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300"
-              >
-                <Icon className="size-4 text-brand-500 dark:text-brand-400" /> {text}
-              </li>
+    <section id="about" className="py-24 sm:py-32">
+      <Container>
+        <SectionHeader
+          no="03"
+          label="About"
+          title={
+            <>
+              A little more <em className="text-accent">about me</em>
+            </>
+          }
+        />
+
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-4">
+          <Reveal className="space-y-6 lg:col-span-6">
+            <p className="font-serif text-3xl leading-snug sm:text-[2.6rem] sm:leading-[1.15]">{about[0]}</p>
+            {about.slice(1).map((p) => (
+              <p key={p.slice(0, 24)} className="max-w-xl text-[17px] leading-relaxed text-ink/80">
+                {p}
+              </p>
             ))}
-          </ul>
-        </Reveal>
-      </div>
-    </Section>
+          </Reveal>
+
+          <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
+            <p className="label border-b border-line pb-3">Tools I use</p>
+            <dl>
+              {skills.map((g) => (
+                <div key={g.title} className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-line py-4">
+                  <dt className="text-[14px] text-muted">{g.title}</dt>
+                  <dd className="text-[15px] leading-relaxed">{g.items.join(', ')}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
+
+        <div className="mt-20 grid gap-px bg-line sm:grid-cols-3">
+          {figures.map((f, i) => (
+            <Reveal key={f.label} delay={i * 0.08} className="bg-paper py-8 sm:pr-8">
+              <p className="font-serif text-7xl leading-none">{f.value}</p>
+              <p className="label mt-3">{f.label}</p>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
+    </section>
   )
 }
