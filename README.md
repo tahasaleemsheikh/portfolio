@@ -13,6 +13,7 @@ My personal portfolio: experience, projects and skills as a software engineer wo
 | UI | React 19 + TypeScript (strict) |
 | Build | Vite 6 |
 | Styling | Tailwind CSS v4 (CSS-first `@theme` tokens, class-based dark mode) |
+| 3D | Three.js: an interactive plot map in the hero, lazy-loaded in its own chunk |
 | Motion | Framer Motion (word-by-word headline, scroll reveals, cursor-following preview, slide-over panel) |
 | Data | Live "recently pushed" feed from the GitHub REST API, cached in `sessionStorage` |
 | CI/CD | GitHub Actions: type-check, build and deploy to GitHub Pages on every push to `main` |
@@ -25,6 +26,7 @@ Light and dark themes follow the system until toggled.
 
 ## Features
 
+- Interactive 3D housing-society map in the hero (Three.js): plots extruded by development class, drag to turn, hover to read, follows the theme
 - Numbered project index with a cursor-following cover preview and a slide-over case study (keyboard: ← → Esc)
 - Cover art is generated SVG, one motif per project; no stock images
 - Three résumé variants, each one page: Software Engineer, AI / ML Engineer, Data Scientist

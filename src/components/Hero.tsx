@@ -1,6 +1,10 @@
+import { lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
 import { intro, now, profile } from '../data/profile'
 import { Arrow, Container, ease } from './ui'
+
+// Three.js is heavy, so the 3D map loads in its own chunk after first paint
+const PlotMap = lazy(() => import('./PlotMap'))
 
 // Headline, split into words so each can rise into place. `em` words are set in italic accent.
 const headline: { w: string; em?: boolean }[] = [
@@ -55,7 +59,7 @@ export function Hero() {
           ))}
         </h1>
 
-        <div className="mt-16 grid gap-12 sm:mt-24 lg:grid-cols-12">
+        <div className="mt-14 grid gap-12 sm:mt-20 lg:grid-cols-12 lg:gap-10">
           <motion.div
             className="lg:col-span-5"
             initial={{ opacity: 0, y: 16 }}
@@ -72,21 +76,35 @@ export function Hero() {
                 <span className="link-u">Download a résumé</span>
               </a>
             </div>
+
+            <dl className="mt-12">
+              {now.map((row) => (
+                <div key={row.k} className="grid grid-cols-[5.5rem_1fr] gap-4 border-t border-line py-3.5 last:border-b">
+                  <dt className="label pt-1">{row.k}</dt>
+                  <dd className="text-[15px] leading-snug">{row.v}</dd>
+                </div>
+              ))}
+            </dl>
           </motion.div>
 
-          <motion.dl
-            className="lg:col-span-6 lg:col-start-7"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.95, ease }}
+          <motion.figure
+            className="relative lg:col-span-7"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.2, delay: 0.6 }}
           >
-            {now.map((row) => (
-              <div key={row.k} className="grid grid-cols-[5.5rem_1fr] gap-4 border-t border-line py-3.5 last:border-b">
-                <dt className="label pt-1">{row.k}</dt>
-                <dd className="text-[15px] leading-snug">{row.v}</dd>
-              </div>
-            ))}
-          </motion.dl>
+            <figcaption className="flex items-baseline justify-between gap-4 border-t border-line pt-3">
+              <span className="label">
+                <span className="text-accent">Fig. 01</span>&nbsp;&nbsp;A housing society, plot by plot
+              </span>
+              <span className="label hidden sm:inline">Three.js · drag to turn · hover a plot</span>
+            </figcaption>
+            <div className="h-[340px] sm:h-[440px] lg:h-[500px]">
+              <Suspense fallback={null}>
+                <PlotMap />
+              </Suspense>
+            </div>
+          </motion.figure>
         </div>
       </Container>
     </section>
