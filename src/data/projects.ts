@@ -38,12 +38,12 @@ export const projects: Project[] = [
     summary:
       'A way for buyers and overseas Pakistanis to inspect a housing society without visiting it: an interactive 3D map of every plot, a Low / Medium / High development rating from satellite imagery, and a 5-year forecast.',
     points: [
-      'Built the CesiumJS 3D map: extruded plots, roads and parks from GeoJSON, three colour layers, and a side panel for each plot.',
+      'Built the Three.js 3D map: extruded plots, roads and parks from GeoJSON, three colour layers, and a side panel for each plot.',
       'Preparing a dataset of Sentinel-2 patches (2016–2025) from Google Earth Engine, labelled from built-up % and checked by hand.',
       'Planning a CNN for the development class and an LSTM/GRU for the forecast, validated by holding out whole societies.',
       'Every forecast is shown as a model estimate, with its uncertainty, and plot status comes only from verified records.',
     ],
-    stack: ['CesiumJS', 'JavaScript', 'GeoJSON', 'QGIS', 'Google Earth Engine', 'PyTorch'],
+    stack: ['Three.js', 'JavaScript', 'GeoJSON', 'QGIS', 'Google Earth Engine', 'PyTorch'],
     cover: { motif: 'plots', tone: 'forest' },
     live: 'https://tahasaleemsheikh.github.io/Teralyt/',
     repo: gh('Teralyt'),
