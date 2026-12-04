@@ -1,7 +1,10 @@
+import { Navbar } from './components/Navbar'
+
 export default function App() {
   return (
-    <main className="grid min-h-screen place-items-center">
-      <h1 className="text-4xl font-bold">Taha Saleem Sheikh</h1>
-    </main>
+    <>
+      <Navbar />
+      <main id="top" className="min-h-screen" />
+    </>
   )
 }
