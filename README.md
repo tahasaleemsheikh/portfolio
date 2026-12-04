@@ -13,8 +13,7 @@ My personal portfolio: experience, projects and skills as a software engineer wo
 | UI | React 19 + TypeScript (strict) |
 | Build | Vite 6 |
 | Styling | Tailwind CSS v4 (CSS-first `@theme` tokens, class-based dark mode) |
-| Motion | Framer Motion (scroll reveals, shared-layout nav and filter pills, animated project filtering) |
-| Icons | lucide-react |
+| Motion | Framer Motion (word-by-word headline, scroll reveals, cursor-following preview, slide-over panel) |
 | Data | Live "recently pushed" feed from the GitHub REST API, cached in `sessionStorage` |
 | CI/CD | GitHub Actions: type-check, build and deploy to GitHub Pages on every push to `main` |
 
@@ -57,7 +56,7 @@ npm run preview
 
 ## Updating content
 
-- Add a project: append to `src/data/projects.ts` (set `featured: true` to make it a large case-study card).
+- Add a project: append to `src/data/projects.ts` and pick a cover `motif` and `tone`.
 - Update experience: `src/data/experience.ts`.
 - Résumés: edit `resume/*.html`, then run `resume/build.ps1` (Windows, uses headless Edge) to regenerate the PDFs.
 
