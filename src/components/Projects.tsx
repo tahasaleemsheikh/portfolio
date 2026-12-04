@@ -4,6 +4,7 @@ import { ArrowUpRight, ExternalLink } from 'lucide-react'
 import { categories, projects, type Category, type Project } from '../data/projects'
 import { profile } from '../data/profile'
 import { GithubIcon } from './BrandIcons'
+import { GithubActivity } from './GithubActivity'
 import { ButtonLink, Reveal, Section, SectionHeading, TagList } from './ui'
 
 type Filter = 'all' | Category
@@ -197,6 +198,8 @@ export function Projects() {
           ))}
         </AnimatePresence>
       </motion.div>
+
+      <GithubActivity />
 
       <Reveal className="mt-12 text-center">
         <ButtonLink href={`${profile.github}?tab=repositories`} external variant="ghost">
