@@ -18,25 +18,30 @@ My personal portfolio: experience, projects and skills as a software engineer wo
 | Data | Live "recently pushed" feed from the GitHub REST API, cached in `sessionStorage` |
 | CI/CD | GitHub Actions: type-check, build and deploy to GitHub Pages on every push to `main` |
 
+## Design
+
+Editorial and type-led rather than gradient-heavy: warm paper and ink with a single vermilion accent,
+**Instrument Serif** for display, **Geist** / **Geist Mono** for text and labels, hairline rules and a light paper grain.
+Light and dark themes follow the system until toggled.
+
 ## Features
 
-- Light / dark theme that remembers your choice, with no flash on load
-- Navbar highlights the section you are reading
-- Project filtering (Full-Stack / AI-ML / Systems) with layout animations
-- Animated counters, a code-style hero card and featured project visuals
-- Accessible: semantic landmarks, skip link, keyboard-friendly menu, `prefers-reduced-motion` support
-- Content is kept in typed data files (`src/data/*.ts`), separate from the components
+- Numbered project index with a cursor-following cover preview and a slide-over case study (keyboard: ← → Esc)
+- Cover art is generated SVG, one motif per project; no stock images
+- Three résumé variants, each one page: Software Engineer, AI / ML Engineer, Data Scientist
+- Live "recently pushed" list from the GitHub REST API (cached, fails quietly)
+- Live Pakistan time in the header and footer
+- Accessible: skip link, focus styles, dialog semantics, `prefers-reduced-motion` support
 
 ## Project structure
 
 ```
 src/
-├── components/   Navbar, Hero, About, Experience, Projects, GithubActivity, Skills, Contact, Footer, ui
-├── data/         profile, experience, projects, skills  ← edit these to update content
-├── hooks/        useTheme, useActiveSection, useGithubRepos
-├── App.tsx
-├── main.tsx
-└── index.css     Tailwind v4 theme tokens and utilities
+├── components/   Navbar, Hero, Work, CaseStudy, Cover, GithubActivity, Experience, About, Resumes, Contact, ui
+├── data/         profile (incl. résumés), experience, projects, skills  ← edit these to update content
+├── hooks/        useTheme, useActiveSection, useClock, useGithubRepos
+└── index.css     design tokens (paper / ink / accent) and utilities
+resume/           HTML sources for the three résumés + build.ps1 (renders PDFs into public/resumes/)
 ```
 
 ## Run locally
@@ -54,6 +59,6 @@ npm run preview
 
 - Add a project: append to `src/data/projects.ts` (set `featured: true` to make it a large case-study card).
 - Update experience: `src/data/experience.ts`.
-- Replace the resume: overwrite `public/Taha_Saleem_Sheikh_Resume.pdf`.
+- Résumés: edit `resume/*.html`, then run `resume/build.ps1` (Windows, uses headless Edge) to regenerate the PDFs.
 
 Every push to `main` deploys automatically.
