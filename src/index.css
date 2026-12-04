@@ -74,14 +74,17 @@
   }
 }
 
-/* Small monospaced caption used for labels and metadata */
-@utility label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+/* Small monospaced caption used for labels and metadata.
+   Lives in the components layer so colour utilities (text-ink, hover:…) always win. */
+@layer components {
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
 }
 
 /* Underline that draws in from the left on hover */

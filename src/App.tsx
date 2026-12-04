@@ -1,31 +1,29 @@
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
-import { About } from './components/About'
+import { Work } from './components/Work'
 import { Experience } from './components/Experience'
-import { Projects } from './components/Projects'
-import { Skills } from './components/Skills'
+import { About } from './components/About'
+import { Resumes } from './components/Resumes'
 import { Contact } from './components/Contact'
-import { Footer } from './components/Footer'
 
 export default function App() {
   return (
     <>
       <a
-        href="#about"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-ink-950"
+        href="#work"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
       >
         Skip to content
       </a>
       <Navbar />
       <main>
         <Hero />
-        <About />
+        <Work />
         <Experience />
-        <Projects />
-        <Skills />
-        <Contact />
+        <About />
+        <Resumes />
       </main>
-      <Footer />
+      <Contact />
     </>
   )
 }
