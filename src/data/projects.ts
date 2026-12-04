@@ -1,178 +1,231 @@
 export type Category = 'web' | 'ai' | 'systems'
 
+export type Motif = 'tickets' | 'plots' | 'waves' | 'scatter' | 'graph' | 'terminal' | 'bars' | 'dashboard' | 'grid'
+export type Tone = 'ink' | 'accent' | 'forest' | 'navy' | 'sand' | 'plum'
+
 export type Project = {
+  slug: string
   title: string
-  description: string
+  field: string
+  year: string
   categories: Category[]
-  kind: string
-  tags: string[]
+  summary: string
+  points: string[]
+  stack: string[]
+  cover: { motif: Motif; tone: Tone }
+  role?: string
   repo?: string
   live?: string
-  featured?: boolean
-  badge?: string
-  bullets?: string[]
-  visual?: 'complaint' | 'terralyt'
 }
 
 const gh = (name: string) => `https://github.com/tahasaleemsheikh/${name}`
 
 export const categories: { id: 'all' | Category; label: string }[] = [
   { id: 'all', label: 'All' },
-  { id: 'web', label: 'Full-Stack' },
+  { id: 'web', label: 'Web' },
   { id: 'ai', label: 'AI / ML' },
   { id: 'systems', label: 'Systems' },
 ]
 
 export const projects: Project[] = [
   {
-    title: 'Smart Complaint & Maintenance System',
-    description:
-      'Production-style MERN platform for tracking complaints and maintenance, with real-time updates, automated SLA tracking and escalation, audit logging, analytics and reports.',
-    categories: ['web'],
-    kind: 'Full-Stack',
-    featured: true,
-    badge: 'Featured · Full-Stack',
-    visual: 'complaint',
-    bullets: [
-      'JWT access/refresh rotation with reuse detection, account lockout, Zod validation, Helmet',
-      'Permission-based access control with 13 granular permissions',
-      '36 automated tests, GitHub Actions CI, Docker Compose, deployed on Vercel',
-    ],
-    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Docker', 'CI/CD'],
-    live: 'https://smart-complaint-management-system-six.vercel.app',
-    repo: gh('smart-complaint-management-system'),
-  },
-  {
-    title: 'Terralyt: Geospatial Intelligence',
-    description:
-      'Lets buyers and overseas Pakistanis inspect a housing society remotely: an interactive 3D map of every plot, a Low / Medium / High development rating from satellite data, and a 5-year forecast.',
+    slug: 'terralyt',
+    title: 'Terralyt',
+    field: 'Geospatial · Deep learning',
+    year: '2026',
     categories: ['ai', 'web'],
-    kind: 'Final Year Project',
-    featured: true,
-    badge: 'Final Year Project · In progress',
-    visual: 'terralyt',
-    bullets: [
-      'I own the CesiumJS 3D map (GIS data prepared in QGIS) and the ML pipeline',
-      'Sentinel-2 patches from Google Earth Engine; CNN for development class, LSTM/GRU for the forecast',
-      'Spatial hold-out validation; forecasts always shown with their uncertainty',
+    role: 'Final-year project · 3D map & ML lead',
+    summary:
+      'A way for buyers and overseas Pakistanis to inspect a housing society without visiting it: an interactive 3D map of every plot, a Low / Medium / High development rating from satellite imagery, and a 5-year forecast.',
+    points: [
+      'Built the CesiumJS 3D map: extruded plots, roads and parks from GeoJSON, three colour layers, and a side panel for each plot.',
+      'Preparing a dataset of Sentinel-2 patches (2016–2025) from Google Earth Engine, labelled from built-up % and checked by hand.',
+      'Planning a CNN for the development class and an LSTM/GRU for the forecast, validated by holding out whole societies.',
+      'Every forecast is shown as a model estimate, with its uncertainty, and plot status comes only from verified records.',
     ],
-    tags: ['CesiumJS', 'GeoJSON', 'QGIS', 'PyTorch', 'Earth Engine', 'JavaScript'],
+    stack: ['CesiumJS', 'JavaScript', 'GeoJSON', 'QGIS', 'Google Earth Engine', 'PyTorch'],
+    cover: { motif: 'plots', tone: 'forest' },
     live: 'https://tahasaleemsheikh.github.io/Teralyt/',
     repo: gh('Teralyt'),
   },
   {
-    title: 'Urdu Podcast Emotion Analyzer',
-    description:
-      'Streamlit app that classifies each transcribed podcast clip into one of 11 emotions with a Hugging Face text encoder and a trained head, then plots the emotion trend across the episode.',
+    slug: 'complaints',
+    title: 'Smart Complaint System',
+    field: 'Full-stack · Security',
+    year: '2026',
+    categories: ['web'],
+    summary:
+      'A MERN platform for logging and resolving maintenance complaints, with real-time updates, automatic SLA tracking and escalation, audit logs, analytics and scheduled reports.',
+    points: [
+      'JWT access and refresh tokens with rotation and reuse detection, account lockout, Zod validation and Helmet headers.',
+      'Permission-based access control with 13 granular permissions instead of a few broad roles.',
+      'Socket.IO pushes status changes to everyone watching a complaint as they happen.',
+      '36 automated tests, a GitHub Actions pipeline and Docker Compose; deployed on Vercel.',
+    ],
+    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Docker', 'GitHub Actions'],
+    cover: { motif: 'tickets', tone: 'ink' },
+    live: 'https://smart-complaint-management-system-six.vercel.app',
+    repo: gh('smart-complaint-management-system'),
+  },
+  {
+    slug: 'urdu-emotion',
+    title: 'Urdu Podcast Emotion',
+    field: 'NLP · Streamlit app',
+    year: '2026',
     categories: ['ai'],
-    kind: 'AI · NLP',
-    tags: ['Python', 'PyTorch', 'Transformers', 'Streamlit'],
+    summary:
+      'Upload a transcribed Urdu podcast episode and see how its mood moves: each clip is classified into one of 11 emotions, then summarised over the length of the episode.',
+    points: [
+      'XLM-RoBERTa encoder with CLS pooling and a trained classification head over 11 emotions, from anger to sympathy.',
+      'Emotion share per 5-minute bin and a per-clip timeline, with the predictions downloadable as CSV.',
+      'Model weights and encoder cached once per server, so repeat analyses are fast.',
+    ],
+    stack: ['Python', 'PyTorch', 'Hugging Face', 'Streamlit'],
+    cover: { motif: 'waves', tone: 'plum' },
     repo: gh('urdu-podcast-emotion-app'),
   },
   {
-    title: 'Robust CIFAR-10 from 500 Images',
-    description:
-      'A 567K-parameter Inception-style CNN trained from scratch on 500 images. Ablations of augmentation, Cutout, Mixup/CutMix and weight EMA raised shifted-test accuracy from 20.5% to 27.2%.',
+    slug: 'cifar',
+    title: 'CIFAR-10 from 500 Images',
+    field: 'Computer vision · Research',
+    year: '2026',
     categories: ['ai'],
-    kind: 'Deep Learning',
-    tags: ['PyTorch', 'CNN', 'Augmentation', 'Ablations'],
+    summary:
+      'How far can a small CNN trained from scratch on just 500 images go when the test set is rotated, blurred, noisy and occluded? A controlled set of experiments to find out.',
+    points: [
+      '567K-parameter Inception-style network trained from scratch; every result is a mean over three seeds.',
+      'Ablations of geometric and photometric augmentation, Cutout, Mixup/CutMix, label smoothing and weight EMA.',
+      'Shifted-test accuracy rose from 20.5% to 27.2%, and to 27.4% with 8-view test-time augmentation.',
+    ],
+    stack: ['PyTorch', 'CNNs', 'Augmentation', 'Experiment design'],
+    cover: { motif: 'scatter', tone: 'navy' },
     repo: gh('DLP-ASSIGNMENT-02'),
   },
   {
-    title: 'NexusEvents',
-    description:
-      'Full-stack event management platform with RESTful APIs, CRUD, MongoDB persistence and a responsive React UI built from reusable components and client-side routing.',
-    categories: ['web'],
-    kind: 'MERN',
-    tags: ['React', 'Express', 'MongoDB', 'Mongoose'],
-    repo: gh('NexusEvents-MERN-Event-Management-System'),
-  },
-  {
-    title: 'PakTravel AI System',
-    description:
-      'Travel planner that combines search algorithms, propositional logic, constraint satisfaction, a neural network and K-Means clustering to solve routing and scheduling problems.',
-    categories: ['ai'],
-    kind: 'AI',
-    tags: ['Python', 'Search', 'CSP', 'ANN', 'K-Means'],
-    repo: gh('PakTravel-AI-System'),
-  },
-  {
-    title: 'MiniOS Simulator',
-    description:
-      'Operating system simulator built on fork(), exec() and signals: process scheduling, multitasking, RAM/disk/CPU allocation, user and kernel modes, and 15+ built-in apps.',
-    categories: ['systems'],
-    kind: 'C++ · Linux',
-    tags: ['C++', 'Linux syscalls', 'Scheduling'],
-    repo: gh('mini-os-simulator-cpp'),
-  },
-  {
-    title: 'Fashion-MNIST: Backprop from Scratch',
-    description:
-      'Backpropagation written in NumPy with gradient checking, then systematic comparisons of activations, losses, optimisers and regularisation, tuned with 5-fold cross-validation.',
-    categories: ['ai'],
-    kind: 'Deep Learning',
-    tags: ['NumPy', 'PyTorch', 'Keras', 'Cross-validation'],
-    repo: gh('deep-learning-assignment-01-fashion-mnist'),
-  },
-  {
+    slug: 'churn',
     title: 'Telco Customer Churn',
-    description:
-      'End-to-end churn prediction: preprocessing, feature engineering, comparison of several classifiers and evaluation on the Telco Customer Churn dataset.',
+    field: 'Data science',
+    year: '2025',
     categories: ['ai'],
-    kind: 'Machine Learning',
-    tags: ['Python', 'scikit-learn', 'Pandas'],
+    summary: 'Predicting which telecom customers are about to leave, and comparing four models to see which signal is worth acting on.',
+    points: [
+      'Cleaned the data (TotalCharges type issues, missing values), one-hot encoded and scaled features.',
+      'Compared Logistic Regression, Decision Tree, Random Forest and XGBoost.',
+      'Evaluated with precision, recall, F1, ROC-AUC, confusion matrices and ROC curves.',
+    ],
+    stack: ['Python', 'Pandas', 'scikit-learn', 'XGBoost'],
+    cover: { motif: 'bars', tone: 'sand' },
     repo: gh('Telco-Customer-Churn-Prediction'),
   },
   {
-    title: 'Game Store',
-    description:
-      'E-commerce site for games with product listings, search and filters, a shopping cart and checkout, backed by Node.js and SQL Server.',
+    slug: 'nexus',
+    title: 'NexusEvents',
+    field: 'Full-stack · MERN',
+    year: '2026',
     categories: ['web'],
-    kind: 'Full-Stack',
-    tags: ['JavaScript', 'Node.js', 'SQL Server'],
-    repo: gh('game-store-website'),
+    summary: 'An event management platform: create, browse and manage events through a responsive React interface backed by a REST API.',
+    points: [
+      'Express and Mongoose services for events with full CRUD and persistent storage in MongoDB.',
+      'Reusable React components and client-side routing.',
+    ],
+    stack: ['React', 'Node.js', 'Express', 'MongoDB'],
+    cover: { motif: 'dashboard', tone: 'accent' },
+    repo: gh('NexusEvents-MERN-Event-Management-System'),
   },
   {
-    title: 'University & Blog REST APIs',
-    description:
-      'Node.js / Express / MongoDB backends with authentication, relationships, search, filtering, pagination and Mongoose populate.',
-    categories: ['web'],
-    kind: 'Backend',
-    tags: ['Node.js', 'Express', 'MongoDB'],
-    repo: gh('university-blogging-platform-backend'),
-  },
-  {
-    title: 'Wumpus Logic Agent',
-    description:
-      'Agent that reasons with propositional logic and resolution to cross a dynamic Wumpus world safely, with real-time visualisation and inference metrics.',
+    slug: 'diabetes',
+    title: 'Diabetes Risk Explorer',
+    field: 'Data science · Statistics',
+    year: '2025',
     categories: ['ai'],
-    kind: 'AI · Logic',
-    tags: ['Python', 'Flask', 'Logic'],
+    summary: 'A Streamlit app that walks from raw data to a personal risk estimate on the Pima Indians Diabetes dataset.',
+    points: [
+      'EDA with correlation heatmaps, boxplots and scatter plots; descriptive statistics, confidence intervals and normality tests.',
+      'Logistic regression with classification report, confusion matrix and ROC/AUC, plus a form for personal predictions.',
+    ],
+    stack: ['Python', 'Streamlit', 'SciPy', 'scikit-learn', 'Plotly'],
+    cover: { motif: 'bars', tone: 'plum' },
+    repo: gh('diabetes-risk-females'),
+  },
+  {
+    slug: 'paktravel',
+    title: 'PakTravel AI',
+    field: 'Classical AI',
+    year: '2026',
+    categories: ['ai'],
+    summary: 'A travel planner that puts five classic AI techniques to work on one problem: getting around Pakistan.',
+    points: [
+      'Route search with UCS, A* and bidirectional search over a road network.',
+      'A propositional-logic legal advisor, CSP bus scheduling with MRV and AC-3, ANN delay prediction and K-Means traveller clusters.',
+    ],
+    stack: ['Python', 'NetworkX', 'scikit-learn', 'NumPy'],
+    cover: { motif: 'graph', tone: 'navy' },
+    repo: gh('PakTravel-AI-System'),
+  },
+  {
+    slug: 'minios',
+    title: 'MiniOS',
+    field: 'Systems · C++',
+    year: '2026',
+    categories: ['systems'],
+    summary: 'An operating system simulator built on real Linux system calls, with its own scheduler, memory accounting and a set of built-in apps.',
+    points: [
+      'Processes created with fork() and exec(), managed with signals; scheduling and multitasking across simulated cores.',
+      'RAM, disk and CPU allocation with user and kernel modes, and 15+ built-in applications.',
+    ],
+    stack: ['C++', 'Linux', 'System calls'],
+    cover: { motif: 'terminal', tone: 'ink' },
+    repo: gh('mini-os-simulator-cpp'),
+  },
+  {
+    slug: 'fashion',
+    title: 'Backprop from Scratch',
+    field: 'Deep learning',
+    year: '2026',
+    categories: ['ai'],
+    summary: 'Neural network training written by hand in NumPy, checked against numerical gradients, then used to compare design choices on Fashion-MNIST.',
+    points: [
+      'Gradient checking, then comparisons of activations, losses, optimisers and regularisation.',
+      'Hyperparameters tuned with 5-fold cross-validation; the test set untouched until the end.',
+    ],
+    stack: ['NumPy', 'PyTorch', 'Keras'],
+    cover: { motif: 'grid', tone: 'sand' },
+    repo: gh('deep-learning-assignment-01-fashion-mnist'),
+  },
+  {
+    slug: 'wumpus',
+    title: 'Wumpus Logic Agent',
+    field: 'AI · Logic',
+    year: '2026',
+    categories: ['ai'],
+    summary: 'An agent that reasons its way through a dynamic Wumpus world using propositional logic and resolution, with live visualisation.',
+    points: ['Percepts update a knowledge base; resolution decides which cells are provably safe.'],
+    stack: ['Python', 'Flask', 'JavaScript'],
+    cover: { motif: 'grid', tone: 'forest' },
     repo: gh('Dynamic-Wumpus-Logic-Agent-Web-App-'),
   },
   {
-    title: 'Sudoku CSP Solver',
-    description: 'Solver using backtracking, forward checking, AC-3 arc consistency and the MRV heuristic.',
-    categories: ['ai'],
-    kind: 'AI · CSP',
-    tags: ['Python', 'CSP', 'AC-3'],
-    repo: gh('sudoku-csp-solver'),
+    slug: 'game-store',
+    title: 'Game Store',
+    field: 'Full-stack · SQL',
+    year: '2025',
+    categories: ['web'],
+    summary: 'An online store for games with search, filters, a shopping cart and checkout, backed by Node.js and SQL Server.',
+    points: ['Product catalogue, cart and checkout served by a Node.js backend on SQL Server.'],
+    stack: ['JavaScript', 'Node.js', 'SQL Server'],
+    cover: { motif: 'dashboard', tone: 'ink' },
+    repo: gh('game-store-website'),
   },
   {
-    title: 'Dynamic Pathfinding Agent',
-    description: 'Interactive visualiser for A* and Greedy Best-First Search on a 2D grid where obstacles change as the agent moves.',
-    categories: ['ai'],
-    kind: 'AI · Search',
-    tags: ['Python', 'Pygame', 'A*'],
-    repo: gh('Dynamic-Pathfinding-Agent'),
-  },
-  {
+    slug: 'mini-instagram',
     title: 'Mini Instagram',
-    description:
-      'Social-network core built on hand-written data structures: linked lists, stacks and queues for users, posts, feeds and follow requests.',
+    field: 'Systems · Data structures',
+    year: '2025',
     categories: ['systems'],
-    kind: 'C++ · DSA',
-    tags: ['C++', 'Data structures'],
+    summary: 'The core of a social network built only from hand-written linked lists, stacks and queues.',
+    points: ['Users, posts, feeds and follow requests, each backed by the data structure that fits it.'],
+    stack: ['C++', 'Data structures'],
+    cover: { motif: 'graph', tone: 'accent' },
     repo: gh('mini-instagram-cpp-datastructures'),
   },
 ]
