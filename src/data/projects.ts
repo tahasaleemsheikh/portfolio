@@ -1,4 +1,4 @@
-export type Category = 'web' | 'ai' | 'systems'
+export type Category = 'web' | 'ai' | 'data' | 'systems'
 
 export type Motif = 'tickets' | 'plots' | 'waves' | 'scatter' | 'graph' | 'terminal' | 'bars' | 'dashboard' | 'grid'
 export type Tone = 'ink' | 'accent' | 'forest' | 'navy' | 'sand' | 'plum'
@@ -24,6 +24,7 @@ export const categories: { id: 'all' | Category; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'web', label: 'Web' },
   { id: 'ai', label: 'AI / ML' },
+  { id: 'data', label: 'Data science' },
   { id: 'systems', label: 'Systems' },
 ]
 
@@ -33,7 +34,7 @@ export const projects: Project[] = [
     title: 'Terralyt',
     field: 'Geospatial · Deep learning',
     year: '2026',
-    categories: ['ai', 'web'],
+    categories: ['ai', 'data', 'web'],
     role: 'Final-year project · 3D map & ML lead',
     summary:
       'A way for buyers and overseas Pakistanis to inspect a housing society without visiting it: an interactive 3D map of every plot, a Low / Medium / High development rating from satellite imagery, and a 5-year forecast.',
@@ -72,7 +73,7 @@ export const projects: Project[] = [
     title: 'Urdu Podcast Emotion',
     field: 'NLP · Streamlit app',
     year: '2026',
-    categories: ['ai'],
+    categories: ['ai', 'data'],
     summary:
       'Upload a transcribed Urdu podcast episode and see how its mood moves: each clip is classified into one of 11 emotions, then summarised over the length of the episode.',
     points: [
@@ -89,7 +90,7 @@ export const projects: Project[] = [
     title: 'CIFAR-10 from 500 Images',
     field: 'Computer vision · Research',
     year: '2026',
-    categories: ['ai'],
+    categories: ['ai', 'data'],
     summary:
       'How far can a small CNN trained from scratch on just 500 images go when the test set is rotated, blurred, noisy and occluded? A controlled set of experiments to find out.',
     points: [
@@ -106,7 +107,7 @@ export const projects: Project[] = [
     title: 'Telco Customer Churn',
     field: 'Data science',
     year: '2025',
-    categories: ['ai'],
+    categories: ['data', 'ai'],
     summary: 'Predicting which telecom customers are about to leave, and comparing four models to see which signal is worth acting on.',
     points: [
       'Cleaned the data (TotalCharges type issues, missing values), one-hot encoded and scaled features.',
@@ -137,7 +138,7 @@ export const projects: Project[] = [
     title: 'Diabetes Risk Explorer',
     field: 'Data science · Statistics',
     year: '2025',
-    categories: ['ai'],
+    categories: ['data', 'ai'],
     summary: 'A Streamlit app that walks from raw data to a personal risk estimate on the Pima Indians Diabetes dataset.',
     points: [
       'EDA with correlation heatmaps, boxplots and scatter plots; descriptive statistics, confidence intervals and normality tests.',

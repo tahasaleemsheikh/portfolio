@@ -12,19 +12,21 @@ export const profile = {
 } as const
 
 export const intro =
-  'I’m Taha, a final-year Computer Science student at FAST-NUCES. I like owning a feature from end to end: the interface, the API behind it, the model it calls and the tests that keep it honest.'
+  'I’m Taha, a final-year Computer Science student at FAST-NUCES. I build web applications, train and evaluate machine learning models, and analyse data, and I like taking a problem all the way from raw data to a finished product.'
 
 export const now = [
   { k: 'Now', v: 'Terralyt, my final-year project: 3D maps and deep learning for housing societies' },
   { k: 'Before', v: 'Web Development Intern at Agenzo, Jul – Sep 2026' },
   { k: 'Study', v: 'BS Computer Science, FAST-NUCES, class of 2027' },
-  { k: 'Focus', v: 'Full-stack web · Machine learning · Systems' },
+  { k: 'Focus', v: 'Web development · AI / ML · Data science' },
 ]
 
 export const about = [
-  'Most of my work sits where the web meets data. At Agenzo I built the parts of a product that users never see directly: a typed API client, a shared component library and the dashboard wiring between them.',
-  'On the machine learning side I’ve trained CNNs from scratch on 500 images, built an Urdu emotion classifier on XLM-RoBERTa, and I’m now preparing satellite data for my final-year project.',
-  'I also enjoy lower-level work: an operating system simulator built on Linux system calls, data structures written by hand in C++, and 100+ solved LeetCode problems.',
+  'I work across three areas that keep meeting in real products: web development, AI / ML and data science.',
+  'Web: at Agenzo I built a typed API client, a shared component library and an admin dashboard in React and TypeScript, and I’ve built full-stack apps with Node.js, Express and MongoDB.',
+  'AI / ML: an Urdu emotion classifier on XLM-RoBERTa, CNNs trained from scratch on 500 CIFAR-10 images, and a satellite deep-learning model for my final-year project, Terralyt.',
+  'Data science: churn models compared from logistic regression to XGBoost, a Streamlit app for exploratory analysis and statistical tests on diabetes data, and a labelled satellite dataset built in Google Earth Engine.',
+  'Underneath it all: C++ data structures, an OS simulator on Linux system calls and 100+ solved LeetCode problems.',
 ]
 
 export type Resume = {

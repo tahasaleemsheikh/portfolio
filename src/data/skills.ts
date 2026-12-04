@@ -1,13 +1,14 @@
 export const skills: { title: string; items: string[] }[] = [
-  { title: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'C++', 'SQL'] },
-  { title: 'Web', items: ['React', 'Vite', 'TanStack Query', 'Zustand', 'Tailwind CSS', 'Node.js', 'Express', 'Socket.IO'] },
-  { title: 'Machine learning', items: ['PyTorch', 'Hugging Face', 'scikit-learn', 'XGBoost', 'Keras', 'Pandas', 'NumPy'] },
-  { title: 'Data & geo', items: ['MongoDB', 'SQL Server', 'PostgreSQL', 'Earth Engine', 'QGIS', 'Three.js'] },
-  { title: 'Practice', items: ['Vitest', 'Playwright', 'GitHub Actions', 'Docker', 'Git', 'REST & OpenAPI'] },
+  { title: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'C++', 'SQL'] },
+  { title: 'Web', items: ['React', 'Vite', 'TanStack Query', 'Zustand', 'Tailwind CSS', 'Node.js', 'Express', 'Socket.IO', 'Three.js'] },
+  { title: 'AI / ML', items: ['PyTorch', 'TensorFlow / Keras', 'Hugging Face', 'scikit-learn', 'XGBoost'] },
+  { title: 'Data science', items: ['Pandas', 'NumPy', 'SciPy', 'Matplotlib', 'Seaborn', 'Plotly', 'Streamlit', 'Jupyter'] },
+  { title: 'Data & geo', items: ['PostgreSQL', 'SQL Server', 'MongoDB', 'Google Earth Engine', 'QGIS'] },
+  { title: 'Practice', items: ['Git', 'GitHub Actions', 'Docker', 'Vitest', 'Playwright', 'REST & OpenAPI'] },
 ]
 
 export const figures = [
   { value: '100+', label: 'LeetCode problems, Python & C++' },
-  { value: '36', label: 'tests in one CI pipeline' },
-  { value: '13', label: 'projects on this page' },
+  { value: '13', label: 'projects across web, AI / ML and data' },
+  { value: '3', label: 'one-page resumes, one per field' },
 ]

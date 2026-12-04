@@ -10,7 +10,7 @@ const links = [
   { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
   { id: 'about', label: 'About' },
-  { id: 'resumes', label: 'Résumés' },
+  { id: 'resumes', label: 'Resumes' },
   { id: 'contact', label: 'Contact' },
 ] as const
 

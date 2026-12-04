@@ -29,7 +29,7 @@ Light and dark themes follow the system until toggled.
 - Interactive 3D housing-society map in the hero (Three.js): plots extruded by development class, drag to turn, hover to read, follows the theme
 - Numbered project index with a cursor-following cover preview and a slide-over case study (keyboard: ← → Esc)
 - Cover art is generated SVG, one motif per project; no stock images
-- Three résumé variants, each one page: Software Engineer, AI / ML Engineer, Data Scientist
+- Three resume variants, each one page: Software Engineer, AI / ML Engineer, Data Scientist
 - Live "recently pushed" list from the GitHub REST API (cached, fails quietly)
 - Live Pakistan time in the header and footer
 - Accessible: skip link, focus styles, dialog semantics, `prefers-reduced-motion` support
@@ -39,10 +39,10 @@ Light and dark themes follow the system until toggled.
 ```
 src/
 ├── components/   Navbar, Hero, Work, CaseStudy, Cover, GithubActivity, Experience, About, Resumes, Contact, ui
-├── data/         profile (incl. résumés), experience, projects, skills  ← edit these to update content
+├── data/         profile (incl. resumes), experience, projects, skills  ← edit these to update content
 ├── hooks/        useTheme, useActiveSection, useClock, useGithubRepos
 └── index.css     design tokens (paper / ink / accent) and utilities
-resume/           HTML sources for the three résumés + build.ps1 (renders PDFs into public/resumes/)
+resume/           HTML sources for the three resumes + build.ps1 (renders PDFs into public/resumes/)
 ```
 
 ## Run locally
@@ -60,6 +60,6 @@ npm run preview
 
 - Add a project: append to `src/data/projects.ts` and pick a cover `motif` and `tone`.
 - Update experience: `src/data/experience.ts`.
-- Résumés: edit `resume/*.html`, then run `resume/build.ps1` (Windows, uses headless Edge) to regenerate the PDFs.
+- Resumes: edit `resume/*.html`, then run `resume/build.ps1` (Windows, uses headless Edge) to regenerate the PDFs.
 
 Every push to `main` deploys automatically.

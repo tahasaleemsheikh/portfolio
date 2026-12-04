@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { resumes } from '../data/profile'
 import { Arrow, Container, SectionHeader, ease } from './ui'
 
-/** A tiny drawing of a one-page résumé; the accent bar marks what this version emphasises. */
+/** A tiny drawing of a one-page resume; the accent bar marks what this version emphasises. */
 function Sheet({ variant }: { variant: number }) {
   const blocks = [
     [3, 2, 4],
@@ -33,7 +33,7 @@ export function Resumes() {
       <Container>
         <SectionHeader
           no="04"
-          label="Résumés"
+          label="Resumes"
           title={
             <>
               Pick the one that <em className="text-accent">fits the role</em>
@@ -52,7 +52,7 @@ export function Resumes() {
               transition={{ duration: 0.8, delay: i * 0.1, ease }}
               className="group"
             >
-              <a href={r.file} target="_blank" rel="noopener noreferrer" className="block bg-paper-2 px-[14%] pt-[12%] pb-[10%]" aria-label={`Open the ${r.title} résumé`}>
+              <a href={r.file} target="_blank" rel="noopener noreferrer" className="block bg-paper-2 px-[14%] pt-[12%] pb-[10%]" aria-label={`Open the ${r.title} resume`}>
                 <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2 group-hover:-rotate-1">
                   <Sheet variant={i} />
                 </div>

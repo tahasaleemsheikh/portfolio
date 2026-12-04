@@ -12,14 +12,12 @@ const headline: { w: string; em?: boolean }[] = [
   { w: 'engineer' },
   { w: 'working' },
   { w: 'across' },
-  { w: 'the' },
-  { w: 'web,', em: true },
-  { w: 'machine', em: true },
-  { w: 'learning', em: true },
+  { w: 'web', em: true },
+  { w: 'development,', em: true },
+  { w: 'AI / ML', em: true },
   { w: 'and' },
-  { w: 'the' },
-  { w: 'systems' },
-  { w: 'underneath.' },
+  { w: 'data', em: true },
+  { w: 'science.', em: true },
 ]
 
 export function Hero() {
@@ -73,7 +71,7 @@ export function Hero() {
                 <Arrow dir="s" className="size-3.5 transition-transform group-hover:translate-y-0.5" />
               </a>
               <a href="#resumes" className="group inline-flex items-center gap-2 text-muted hover:text-ink">
-                <span className="link-u">Download a résumé</span>
+                <span className="link-u">Download a resume</span>
               </a>
             </div>
 
