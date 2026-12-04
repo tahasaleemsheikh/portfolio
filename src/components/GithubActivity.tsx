@@ -1,18 +1,7 @@
-import { motion } from 'framer-motion'
-import { Activity, Star } from 'lucide-react'
 import { profile } from '../data/profile'
 import { hiddenRepos } from '../data/projects'
 import { useGithubRepos } from '../hooks/useGithubRepos'
-import { Reveal } from './ui'
-
-const langColor: Record<string, string> = {
-  JavaScript: 'bg-yellow-400',
-  TypeScript: 'bg-blue-500',
-  Python: 'bg-sky-500',
-  'C++': 'bg-pink-500',
-  HTML: 'bg-orange-500',
-  'Jupyter Notebook': 'bg-orange-400',
-}
+import { Arrow, Reveal } from './ui'
 
 const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
 
@@ -25,63 +14,46 @@ function timeAgo(iso: string) {
   return rtf.format(Math.round(months / 12), 'year')
 }
 
-const prettify = (name: string) => name.replace(/[-_]+/g, ' ').trim()
-
 export function GithubActivity() {
-  const state = useGithubRepos(profile.githubUser, hiddenRepos)
+  const state = useGithubRepos(profile.githubUser, hiddenRepos, 5)
 
-  // On API failure (e.g. rate limit) the block quietly disappears; the curated projects above remain.
+  // If the API is unavailable (e.g. rate-limited) the block is left out; the curated list above stands on its own.
   if (state.status === 'error') return null
 
   return (
-    <Reveal className="mt-20">
-      <div className="mb-6 flex items-center gap-3">
-        <span className="grid size-9 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-          <Activity className="size-4" />
-        </span>
-        <div>
-          <h3 className="font-semibold text-slate-900 dark:text-white">Recently pushed on GitHub</h3>
-          <p className="text-sm text-slate-500">Live from the GitHub API</p>
-        </div>
+    <Reveal className="mt-24 grid gap-8 lg:grid-cols-12">
+      <div className="lg:col-span-4">
+        <p className="label">Live from GitHub</p>
+        <h3 className="mt-3 font-serif text-4xl leading-tight">Recently pushed</h3>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-[14px] text-muted hover:text-ink">
+          <span className="link-u">All repositories</span> <Arrow className="size-3" />
+        </a>
       </div>
-
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="border-t border-line lg:col-span-8">
         {state.status === 'loading'
-          ? Array.from({ length: 6 }, (_, i) => (
-              <div key={i} className="h-24 animate-pulse rounded-xl border border-slate-200 bg-slate-100 dark:border-white/5 dark:bg-white/[0.03]" />
+          ? Array.from({ length: 5 }, (_, i) => (
+              <li key={i} className="flex h-[3.25rem] items-center border-b border-line">
+                <span className="h-3 w-1/3 animate-pulse bg-ink/10" />
+              </li>
             ))
-          : state.repos.map((r, i) => (
-              <motion.a
-                key={r.name}
-                href={r.html_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05 }}
-                className="group flex flex-col rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-brand-400/60 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-brand-400/40"
-              >
-                <span className="truncate font-mono text-sm font-medium text-slate-900 capitalize group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400">
-                  {prettify(r.name)}
-                </span>
-                <span className="mt-1 line-clamp-1 text-xs text-slate-500">{r.description || 'No description'}</span>
-                <span className="mt-auto flex items-center gap-4 pt-3 text-xs text-slate-500">
-                  {r.language && (
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className={`size-2.5 rounded-full ${langColor[r.language] ?? 'bg-slate-400'}`} />
-                      {r.language}
-                    </span>
-                  )}
-                  {r.stargazers_count > 0 && (
-                    <span className="inline-flex items-center gap-1">
-                      <Star className="size-3" /> {r.stargazers_count}
-                    </span>
-                  )}
-                  <span className="ml-auto">{timeAgo(r.pushed_at)}</span>
-                </span>
-              </motion.a>
+          : state.repos.map((r) => (
+              <li key={r.name} className="border-b border-line">
+                <a
+                  href={r.html_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group grid grid-cols-12 items-baseline gap-3 py-3.5 text-[14px]"
+                >
+                  <span className="col-span-8 truncate font-mono text-[13px] group-hover:text-accent sm:col-span-5">{r.name}</span>
+                  <span className="hidden truncate text-muted sm:col-span-4 sm:block">{r.description || '—'}</span>
+                  <span className="label col-span-4 text-right sm:col-span-3">
+                    {r.language ? `${r.language} · ` : ''}
+                    {timeAgo(r.pushed_at)}
+                  </span>
+                </a>
+              </li>
             ))}
-      </div>
+      </ul>
     </Reveal>
   )
 }
