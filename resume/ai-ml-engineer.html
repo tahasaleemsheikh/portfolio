@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Taha Saleem Sheikh - AI/ML Engineer Resume</title>
+  <link rel="stylesheet" href="resume.css" />
+</head>
+<body>
+  <header>
+    <h1>TAHA SALEEM SHEIKH</h1>
+    <p class="title">AI / Machine Learning Engineer • Deep Learning • PyTorch • NLP • Computer Vision</p>
+    <p class="contact">Dera Ghazi Khan, Pakistan<span class="sep">|</span><a href="tel:+923168067775">+92-316-8067775</a><span class="sep">|</span><a href="mailto:taha.saleemsh@gmail.com">taha.saleemsh@gmail.com</a></p>
+    <p class="contact"><a href="https://www.linkedin.com/in/taha-saleem-sheikh-038b4316b">linkedin.com/in/taha-saleem-sheikh-038b4316b</a><span class="sep">|</span><a href="https://github.com/tahasaleemsheikh">github.com/tahasaleemsheikh</a><span class="sep">|</span><a href="https://tahasaleemsheikh.github.io/portfolio/">tahasaleemsheikh.github.io/portfolio</a></p>
+  </header>
+
+  <h2>Summary</h2>
+  <p>Final-year Computer Science student at FAST-NUCES focused on machine learning and deep learning. Hands-on experience training CNNs from scratch under data scarcity and distribution shift, building transformer-based classifiers for Urdu NLP, and building satellite-imagery pipelines with Google Earth Engine. Backed by production software-engineering experience from a web development internship, so models ship as usable, tested applications.</p>
+
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <p><b>Languages:</b> Python, C++, JavaScript, TypeScript, SQL</p>
+    <p><b>ML / DL Frameworks:</b> PyTorch, TensorFlow / Keras, scikit-learn, Hugging Face Transformers, XGBoost</p>
+    <p><b>Methods:</b> CNNs, Transformers (XLM-RoBERTa), LSTM / GRU, backpropagation from scratch, data augmentation (Cutout, Mixup, CutMix), label smoothing, weight EMA, test-time augmentation, cross-validation, ablation studies, K-Means, search &amp; CSP</p>
+    <p><b>Data &amp; Geospatial:</b> NumPy, Pandas, Matplotlib, Google Earth Engine, Sentinel-2, QGIS, GeoJSON</p>
+    <p><b>Deployment &amp; Tools:</b> Streamlit, Flask, Git, GitHub Actions, Docker, Jupyter, Kaggle / Google Colab GPUs</p>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="row"><b>Terralyt: Geospatial Intelligence (Final Year Project, In Progress) <span class="stack">&nbsp;|&nbsp; PyTorch, Google Earth Engine, CesiumJS</span></b></div>
+  <ul>
+    <li>Building a labelled dataset of 64×64 Sentinel-2 patches (2016–2025) from housing societies around Faisalabad, labelled Low/Medium/High from built-up % (Dynamic World, Open Buildings) and hand checks.</li>
+    <li>Developing a small CNN trained from scratch, compared against a EuroSAT-pretrained model, and an LSTM/GRU on yearly built-up % for a 5-year development forecast, with spatial hold-out validation (whole societies kept out).</li>
+    <li>Built the CesiumJS 3D map that shows per-plot ratings and forecasts with their uncertainty.</li>
+  </ul>
+  <div class="row"><b>Urdu Podcast Emotion Analyzer <span class="stack">&nbsp;|&nbsp; PyTorch, Hugging Face (XLM-RoBERTa), Streamlit</span></b></div>
+  <ul>
+    <li>Built an 11-class emotion classifier for transcribed Urdu podcast clips using an XLM-RoBERTa encoder (CLS pooling) with a trained classification head.</li>
+    <li>Deployed as a Streamlit app with per-clip predictions, CSV export and episode-level emotion trends over 5-minute bins.</li>
+  </ul>
+  <div class="row"><b>Robust CIFAR-10 Classification from 500 Images <span class="stack">&nbsp;|&nbsp; PyTorch</span></b></div>
+  <ul>
+    <li>Trained a 567K-parameter Inception-style CNN from scratch on only 500 images and evaluated it on a distribution-shifted test set (rotation, blur, noise, occlusion).</li>
+    <li>Ran ablations over augmentation, Cutout, Mixup/CutMix, label smoothing and weight EMA across 3 seeds; raised shifted-test accuracy from 20.5% to 27.2% (27.4% with 8-view TTA).</li>
+  </ul>
+  <div class="row"><b>Neural Networks from Scratch: Fashion-MNIST <span class="stack">&nbsp;|&nbsp; NumPy, PyTorch, Keras</span></b></div>
+  <ul>
+    <li>Implemented backpropagation in NumPy with gradient checking, then compared activations, losses, optimizers and regularization; tuned hyperparameters with 5-fold cross-validation on GPU.</li>
+  </ul>
+  <div class="row"><b>PakTravel AI System <span class="stack">&nbsp;|&nbsp; Python, scikit-learn, NetworkX</span></b></div>
+  <ul>
+    <li>Combined UCS/A* route search, a propositional-logic legal advisor, CSP bus scheduling (MRV, AC-3), ANN delay prediction and K-Means traveller clustering in one planning system.</li>
+  </ul>
+
+  <h2>Experience</h2>
+  <div class="row"><b>Web Development Intern&nbsp; | &nbsp;Agenzo Pvt. Ltd.&nbsp; | &nbsp;Remote</b><span class="date">Jul 2026 – Sep 2026</span></div>
+  <ul>
+    <li>Developed the Kirayana Web Admin Dashboard (React/Vite) and a centralized, tested API layer with interceptors, normalized errors and query/mutation patterns.</li>
+    <li>Integrated live backend KPIs (products, low stock, suppliers, purchase orders, stock movement) with loading/error/retry states; covered with Vitest and Playwright tests.</li>
+  </ul>
+
+  <h2>Education</h2>
+  <div class="row"><b>FAST National University of Computer and Emerging Sciences (FAST-NUCES)</b></div>
+  <div class="row"><span class="sub">Bachelor of Science in Computer Science</span><span class="date">2023 – 2027 (Expected)</span></div>
+  <p><b>Relevant Coursework:</b> Artificial Intelligence, Deep Learning for Perception, Data Science, Data Structures &amp; Algorithms, Database Systems, Operating Systems</p>
+
+  <h2>Certifications &amp; Achievements</h2>
+  <ul>
+    <li>AI Chatbots &amp; Virtual Agents, Udemy (2026)</li>
+    <li>Solved 100+ LeetCode problems in Python and C++ across data structures and algorithms topics.</li>
+  </ul>
+  <p><b>Languages:</b> English (Professional), Urdu (Native)</p>
+</body>
+</html>
